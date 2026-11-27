@@ -2,16 +2,18 @@
 
 👉 Generate, run and review unit tests for the VIs in your LabVIEW project. **You choose the VIs. The agent writes the tests. LabVIEW runs them. You read the report.**
 
-> 💡 **Note:** Only generating tests uses your reasoning model. Running tests works without it.
+> 💡 **Note:** Only generating tests uses your agent model. Running tests works without it.
 
 ---
 
 ## 🗺️ Overview
 
-1. **Install Second Brain and the GenVI package** from the [Releases](https://github.com/solitontech/secondbrain-ga/releases) page.
-2. **Configure the reasoning model** in Settings.
-3. **Create a GenVI knowledge set** for your LabVIEW project.
+1. **Install Second Brain, the GenVI package and Claude Code.**
+2. **Configure the agent model** in Settings.
+3. **Create a GenVI knowledge set** for your LabVIEW project, choosing its LabVIEW version.
 4. **Generate, run and review** the tests in GenVI Unit Tester.
+
+> 🆕 **From version 1.1.5:** the LabVIEW version is chosen per knowledge set, in the **Add Knowledge Set** dialog, instead of in Settings. Knowledge sets created before 1.1.5 keep working without changes.
 
 ---
 
@@ -19,21 +21,20 @@
 
 1. **Second Brain is installed.** Download the latest Windows build from the [Releases](https://github.com/solitontech/secondbrain-ga/releases) page. macOS support is currently unavailable and will be supported soon.
 2. **The GenVI package is installed.** Download the `.vip` from the same page (`x64` or `x86` to match your LabVIEW) and install it with [VIPM](https://www.vipm.io/).
-3. 🪟 **LabVIEW and the GenVI client are installed and running.** Tests run in the LabVIEW that is open on this PC. Do not run LabVIEW as administrator, and close any dialog boxes in LabVIEW.
-4. **The reasoning model is configured in Settings.**
-5. **A GenVI knowledge set is built from your project.**
+3. **Claude Code is installed on this PC.** An Anthropic API key is recommended; without one, sign in to your Claude subscription with `claude login`. GenVI Unit Tester and Ask the Second Brain run on Claude Code. See [Set up Claude Code](https://docs.claude.com/en/docs/claude-code/setup).
+4. 🪟 **LabVIEW and the GenVI client are installed and running.** Tests run in the LabVIEW that is open on this PC. Do not run LabVIEW as administrator, and close any dialog boxes in LabVIEW.
 
 ---
 
-## ⚙️ 1. Configure the reasoning model
+## ⚙️ 1. Configure the agent model
 
-Configuring the reasoning model in Settings is the first step to generate tests for LabVIEW projects.
+1. Open **Settings** and go to the **Agent Model** section.
+2. **Provider:** choose **Anthropic - Claude SDK**.
+3. **API key:** entering an Anthropic API key is recommended. If you leave it blank, your Claude subscription (`claude login`) is used.
+4. **Model** and **Quick model:** leave them blank to use the defaults, or enter Claude model names. The quick model is used for short jobs, such as describing a VI.
+5. Click **Save and restart services**.
 
-1. Open **Settings** and fill in the **Reasoning Model** section.
-2. Under **LabVIEW (GenVI)**, choose your LabVIEW version.
-3. Click **Save and restart services**.
-
-![Settings: reasoning model configuration](images/genvi-unit-tester/01-reasoning-settings.png)
+![Settings: Agent Model with Anthropic - Claude SDK](images/agent-model-claude-sdk.png)
 
 ---
 
@@ -47,16 +48,19 @@ Configuring the reasoning model in Settings is the first step to generate tests 
 
 ## ➕ 3. Create a GenVI knowledge set
 
-In **Knowledge Sets**, create a set of type **GenVI**, choose the folder that holds your `.lvproj`, and build it. Wait until it is ready.
+1. In **Knowledge Sets**, click **Add Knowledge Set**.
+2. **Content type:** choose **GenVI — a LabVIEW project folder**, and choose the folder that holds your `.lvproj`.
+3. **LabVIEW:** pick a version marked **with GenVI**, then click **Check LabVIEW** and wait until it reports LabVIEW is ready.
+4. Click **Create & ingest**, and wait until the set is ready.
 
-![Creating a GenVI knowledge set](images/genvi-unit-tester/03-create-knowledge-set.png)
+![Add Knowledge Set: choosing the LabVIEW version](images/genvi-knowledge-set-labview.png)
 
 ---
 
 ## 🧪 4. Generate tests
 
 1. Navigate to **GenVI Unit Tester** and choose the LabVIEW project for which tests need to be generated.
-2. Make sure the **LabVIEW** and **Reasoning** badges are green. If not, configure them in Settings.
+2. Make sure the status badges are green. If not, check the **Agent Model** in Settings and the **LabVIEW** of the knowledge set.
 
 ![Choosing a project and checking the badges](images/genvi-unit-tester/04-choose-project-badges.png)
 

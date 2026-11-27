@@ -31,16 +31,23 @@ Second Brain understands **LabVIEW source**. Point it at a folder of GenVI code 
 
 ## And everything else
 
-|     | Feature                  | Description                                                         |
-| --- | ------------------------ | ------------------------------------------------------------------- |
-| 🕸️  | **Knowledge Explorer**   | See exactly what was stored, as an interactive map                  |
-| 💬  | **Ask the Second Brain** | An agent picks the right retrieval tools and answers with citations |
+|     | Feature                  | Description                                                                              |
+| --- | ------------------------ | ---------------------------------------------------------------------------------------- |
+| 🕸️  | **Knowledge Explorer**   | See exactly what was stored, as an interactive map                                       |
+| 💬  | **Ask the Second Brain** | An agent picks the right retrieval tools and answers with citations. Runs on Claude Code |
+| 🧪  | **GenVI Unit Tester**    | Generates, runs and reports unit tests for your VIs. Runs on Claude Code                 |
 
 ## Download and install
 
 Download the latest build from the [Releases](../../releases) page.
 
 > **Platform support:** Second Brain currently runs on **Windows** only. macOS support is currently unavailable and will be supported soon.
+
+### Prerequisites
+
+- **Windows** with **four free ports** in the range 7275-7280 (see [Ports](#ports)).
+- **Claude Code**, only for Ask the Second Brain and GenVI Unit Tester, which run on it: installed on the same PC. An Anthropic API key is recommended; without one, your Claude subscription (`claude login`) is used. See [Set up Claude Code](https://docs.claude.com/en/docs/claude-code/setup).
+- **LabVIEW 2020 or later** and the **GenVI package**, only for GenVI knowledge sets and GenVI Unit Tester.
 
 Each release has these downloads:
 
@@ -68,6 +75,10 @@ These ports are used on your machine only and are not reachable from other compu
 ## Getting started
 
 Once Second Brain is installed, follow the [GenVI knowledge set guide](getting%20started/genvi-knowledge-set.md) to configure it and build your first knowledge set. For LabVIEW unit tests, see the [GenVI Unit Tester quick start](getting%20started/genvi-unit-tester.md).
+
+## Troubleshooting
+
+See the [troubleshooting guide](TROUBLESHOOTING.md) for common issues, such as a large LabVIEW VI timing out when it is read.
 
 ## Help and support
 

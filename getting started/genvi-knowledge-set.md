@@ -12,56 +12,26 @@
   <a href="https://www.youtube.com/watch?v=Pb9GfldMgL8"><b>▶️ Watch the video walkthrough on YouTube</b></a>
 </p>
 
+> 🆕 **Changed in version 1.1.5:** the video shows the LabVIEW version and the allowed folders being set in **Settings**. Both are gone from Settings. The LabVIEW version is now chosen per knowledge set, in the **Add Knowledge Set** dialog (step 1 below), and no folder setting is needed. Knowledge sets created before 1.1.5 keep working without changes.
+
 ---
 
 ## 🗺️ Overview
 
 1. **Install the GenVI package:** install the `.vip` from the [Releases](https://github.com/solitontech/secondbrain-ga/releases) page using VIPM.
-2. **Configure Second Brain:** allow the folder that holds your LabVIEW project, and select the LabVIEW version.
-3. **Create a project**, then add a **GenVI knowledge set** to it and point it at your LabVIEW project folder.
-4. **Use it with your AI coding agent** through MCP.
+2. **Create a project**, then add a **GenVI knowledge set** to it, point it at your LabVIEW project folder and choose its LabVIEW version.
+3. **Use it with your AI coding agent** through MCP.
 
 ---
 
 ## ✅ Prerequisites
 
 1. The **GenVI** package is installed. Download the `.vip` from the [Releases](https://github.com/solitontech/secondbrain-ga/releases) page (`x64` or `x86` to match your LabVIEW) and install it with [VIPM](https://www.vipm.io/).
-2. 🪟 **LabVIEW is running** whenever you create the knowledge set or use _Ask Second Brain_.
+2. 🪟 **LabVIEW is running** whenever you create the knowledge set or your agent reads from it.
 
 ---
 
-## ⚙️ 1. Configure Second Brain
-
-Open **Settings**. These apply to every project in this installation.
-
-### 📁 Folders Second Brain may read
-
-1. Expand **Advanced**.
-2. Enter absolute paths in **Folders Second Brain may read**, comma-separated (e.g. `D:\,C:\`). Include the folder that holds your LabVIEW projects.
-
-![Allowed folders](images/windows-allowed-folders.png)
-
-> 💡 **Note:** Blank means your home folder, the app folder and the temp folder.
-
-### 🔬 LabVIEW version
-
-🪟 **Windows only.**
-
-1. Under **LabVIEW (GenVI)**, open the dropdown.
-2. Select a version marked **with GenVI**.
-3. Click **Check LabVIEW**. Wait for _"LabVIEW is ready. VI Server is ready."_ ✅
-
-![LabVIEW version](images/labview-version.png)
-
-![Check and save](images/labview-check-save.png)
-
-### 💾 Apply your changes
-
-Click **Save and restart services**. Changes to the settings above only take effect after this.
-
----
-
-## ➕ 2. Add the knowledge set
+## ➕ 1. Add the knowledge set
 
 First create a project to hold the knowledge set, or open an existing one. Then go to **Second Brain → Knowledge Sets → Add Knowledge Set**.
 
@@ -74,12 +44,15 @@ First create a project to hold the knowledge set, or open an existing one. Then 
    - You can add more than one folder.
 4. **Project:** leave it on _Every .lvproj in the folder_, or pick a single project.
 5. Click **Preview** to see what will be ingested. For example: _109 VIs, 22 controls, 434 relationships, 81 referenced but not read (vi.lib and similar)_.
-6. Under **LabVIEW**, click **Check again**. Wait for _"LabVIEW (64-bit) with GenVI is ready. VI Server is ready."_ ✅
+6. **LabVIEW:** open the dropdown and select a version marked **with GenVI**. Click **Check LabVIEW** and wait for _"LabVIEW (64-bit) with GenVI is ready. VI Server is ready."_ ✅
+
+   ![Choosing the LabVIEW version for the knowledge set](images/genvi-knowledge-set-labview.png)
+
 7. Click **Create & ingest**. Ingestion starts as soon as the set is created.
 
 ---
 
-## 🔌 3. Connect a coding agent
+## 🔌 2. Connect a coding agent
 
 Go to **Open Agents → Integrations & MCP**.
 
@@ -91,7 +64,7 @@ Go to **Open Agents → Integrations & MCP**.
 
 ---
 
-## 🧪 4. Check that it works
+## 🧪 3. Check that it works
 
 Ask your agent:
 
@@ -101,4 +74,18 @@ A working connection names your real projects and knowledge sets. ✅
 
 You can then ask about the LabVIEW project, for example _"What does the niDMM example do?"_
 
-> 💡 **Note:** Keep LabVIEW running while you ask.
+> 💡 **Note:** Keep LabVIEW running while you ask. If reading a large VI times out, see [Troubleshooting](../TROUBLESHOOTING.md).
+
+---
+
+## ⚙️ Optional: configure the agent model
+
+Needed only to use **Ask the Second Brain** or **GenVI Unit Tester** inside the app. Both run on Claude Code, so first install [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) on this PC. An Anthropic API key is recommended; without one, sign in to your Claude subscription with `claude login`.
+
+1. Open **Settings** and go to the **Agent Model** section.
+2. **Provider:** choose **Anthropic - Claude SDK**.
+3. **API key:** entering an Anthropic API key is recommended. If you leave it blank, your Claude subscription (`claude login`) is used.
+4. **Model** and **Quick model:** leave them blank to use the defaults.
+5. Click **Save and restart services**.
+
+![Settings: Agent Model with Anthropic - Claude SDK](images/agent-model-claude-sdk.png)
