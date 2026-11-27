@@ -8,7 +8,7 @@
 
 ## 🗺️ Overview
 
-1. **Install Second Brain, the GenVI package and Claude Code.**
+1. **Install Second Brain and the GenVI package.**
 2. **Configure the agent model** in Settings.
 3. **Create a GenVI knowledge set** for your LabVIEW project, choosing its LabVIEW version.
 4. **Generate, run and review** the tests in GenVI Unit Tester.
@@ -21,7 +21,7 @@
 
 1. **Second Brain is installed.** Download the latest Windows build from the [Releases](https://github.com/solitontech/secondbrain-ga/releases) page. macOS support is currently unavailable and will be supported soon.
 2. **The GenVI package is installed.** Download the `.vip` from the same page (`x64` or `x86` to match your LabVIEW) and install it with [VIPM](https://www.vipm.io/).
-3. **Claude Code is installed on this PC.** An Anthropic API key is recommended; without one, sign in to your Claude subscription with `claude login`. GenVI Unit Tester and Ask the Second Brain run on Claude Code. See [Set up Claude Code](https://docs.claude.com/en/docs/claude-code/setup).
+3. **An API key for your AI provider**, such as OpenAI, Azure OpenAI, Google Gemini or Anthropic. For Anthropic, [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) must also be installed on this PC.
 4. 🪟 **LabVIEW and the GenVI client are installed and running.** Tests run in the LabVIEW that is open on this PC. Do not run LabVIEW as administrator, and close any dialog boxes in LabVIEW.
 
 ---
@@ -29,12 +29,14 @@
 ## ⚙️ 1. Configure the agent model
 
 1. Open **Settings** and go to the **Agent Model** section.
-2. **Provider:** choose **Anthropic - Claude SDK**.
-3. **API key:** entering an Anthropic API key is recommended. If you leave it blank, your Claude subscription (`claude login`) is used.
-4. **Model** and **Quick model:** leave them blank to use the defaults, or enter Claude model names. The quick model is used for short jobs, such as describing a VI.
+2. **Provider:** choose your AI provider from the dropdown, for example OpenAI, Azure OpenAI, Google Gemini, Amazon Bedrock, Mistral, Ollama, Microsoft Foundry or **Anthropic - Claude SDK**.
+3. Fill in the fields that provider shows, such as its **API key**.
+4. **Model** and **Quick model:** leave them blank to use the provider's defaults, or enter model names. The quick model is used for short jobs, such as describing a VI.
 5. Click **Save and restart services**.
 
-![Settings: Agent Model with Anthropic - Claude SDK](images/agent-model-claude-sdk.png)
+> 💡 **Using Anthropic (Claude):** choose **Anthropic - Claude SDK**. It runs the agents on Claude Code, which must be installed on this PC. An Anthropic API key is recommended; if you leave the key blank, your Claude subscription (`claude login`) is used. Model names must be Claude models.
+
+![Settings: Agent Model, shown with Anthropic - Claude SDK](images/agent-model-claude-sdk.png)
 
 ---
 

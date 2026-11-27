@@ -31,11 +31,11 @@ Second Brain understands **LabVIEW source**. Point it at a folder of GenVI code 
 
 ## And everything else
 
-|     | Feature                  | Description                                                                              |
-| --- | ------------------------ | ---------------------------------------------------------------------------------------- |
-| 🕸️  | **Knowledge Explorer**   | See exactly what was stored, as an interactive map                                       |
-| 💬  | **Ask the Second Brain** | An agent picks the right retrieval tools and answers with citations. Runs on Claude Code |
-| 🧪  | **GenVI Unit Tester**    | Generates, runs and reports unit tests for your VIs. Runs on Claude Code                 |
+|     | Feature                  | Description                                                         |
+| --- | ------------------------ | ------------------------------------------------------------------- |
+| 🕸️  | **Knowledge Explorer**   | See exactly what was stored, as an interactive map                  |
+| 💬  | **Ask the Second Brain** | An agent picks the right retrieval tools and answers with citations |
+| 🧪  | **GenVI Unit Tester**    | Generates, runs and reports unit tests for your VIs                 |
 
 ## Download and install
 
@@ -46,7 +46,7 @@ Download the latest build from the [Releases](../../releases) page.
 ### Prerequisites
 
 - **Windows** with **four free ports** in the range 7275-7280 (see [Ports](#ports)).
-- **Claude Code**, only for Ask the Second Brain and GenVI Unit Tester, which run on it: installed on the same PC. An Anthropic API key is recommended; without one, your Claude subscription (`claude login`) is used. See [Set up Claude Code](https://docs.claude.com/en/docs/claude-code/setup).
+- **An API key for your AI provider** (OpenAI, Azure OpenAI, Google Gemini, Anthropic and others), only for Ask the Second Brain and GenVI Unit Tester. For Anthropic, [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) must also be installed on the same PC; without an API key, your Claude subscription (`claude login`) is used.
 - **LabVIEW 2020 or later** and the **GenVI package**, only for GenVI knowledge sets and GenVI Unit Tester.
 
 Each release has these downloads:

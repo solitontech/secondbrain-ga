@@ -80,12 +80,14 @@ You can then ask about the LabVIEW project, for example _"What does the niDMM ex
 
 ## ⚙️ Optional: configure the agent model
 
-Needed only to use **Ask the Second Brain** or **GenVI Unit Tester** inside the app. Both run on Claude Code, so first install [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) on this PC. An Anthropic API key is recommended; without one, sign in to your Claude subscription with `claude login`.
+Needed only to use **Ask the Second Brain** or **GenVI Unit Tester** inside the app.
 
 1. Open **Settings** and go to the **Agent Model** section.
-2. **Provider:** choose **Anthropic - Claude SDK**.
-3. **API key:** entering an Anthropic API key is recommended. If you leave it blank, your Claude subscription (`claude login`) is used.
-4. **Model** and **Quick model:** leave them blank to use the defaults.
+2. **Provider:** choose your AI provider from the dropdown, for example OpenAI, Azure OpenAI, Google Gemini, Amazon Bedrock, Mistral, Ollama, Microsoft Foundry or **Anthropic - Claude SDK**.
+3. Fill in the fields that provider shows, such as its **API key**.
+4. **Model** and **Quick model:** leave them blank to use the provider's defaults.
 5. Click **Save and restart services**.
 
-![Settings: Agent Model with Anthropic - Claude SDK](images/agent-model-claude-sdk.png)
+> 💡 **Using Anthropic (Claude):** choose **Anthropic - Claude SDK**. It runs the agents on [Claude Code](https://docs.claude.com/en/docs/claude-code/setup), which must be installed on this PC. An Anthropic API key is recommended; if you leave the key blank, your Claude subscription (`claude login`) is used.
+
+![Settings: Agent Model, shown with Anthropic - Claude SDK](images/agent-model-claude-sdk.png)
